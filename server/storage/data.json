@@ -1,0 +1,88 @@
+{
+  "tickers": [
+    "AAPL",
+    "AMZN"
+  ],
+  "fundamentals": {
+    "AAPL": {
+      "fetchedAt": "2026-02-02T19:55:01.255Z",
+      "data": [
+        {
+          "year": 2025,
+          "revenue": 416161000000,
+          "netIncome": 112010000000,
+          "freeCashFlow": 98767000000,
+          "sharesOutstanding": null
+        },
+        {
+          "year": 2024,
+          "revenue": 391035000000,
+          "netIncome": 93736000000,
+          "freeCashFlow": 108807000000,
+          "sharesOutstanding": null
+        },
+        {
+          "year": 2023,
+          "revenue": 383285000000,
+          "netIncome": 96995000000,
+          "freeCashFlow": 99584000000,
+          "sharesOutstanding": null
+        },
+        {
+          "year": 2022,
+          "revenue": 394328000000,
+          "netIncome": 99803000000,
+          "freeCashFlow": 111443000000,
+          "sharesOutstanding": null
+        },
+        {
+          "year": 2021,
+          "revenue": 365817000000,
+          "netIncome": 94680000000,
+          "freeCashFlow": 92953000000,
+          "sharesOutstanding": null
+        }
+      ]
+    },
+    "AMZN": {
+      "fetchedAt": "2026-02-02T19:55:27.701Z",
+      "data": [
+        {
+          "year": 2024,
+          "revenue": 637959000000,
+          "netIncome": 59248000000,
+          "freeCashFlow": 32878000000,
+          "sharesOutstanding": null
+        },
+        {
+          "year": 2023,
+          "revenue": 574785000000,
+          "netIncome": 30425000000,
+          "freeCashFlow": 32217000000,
+          "sharesOutstanding": null
+        },
+        {
+          "year": 2022,
+          "revenue": 513983000000,
+          "netIncome": -2722000000,
+          "freeCashFlow": -16893000000,
+          "sharesOutstanding": null
+        },
+        {
+          "year": 2021,
+          "revenue": 469822000000,
+          "netIncome": 33364000000,
+          "freeCashFlow": -14726000000,
+          "sharesOutstanding": null
+        },
+        {
+          "year": 2020,
+          "revenue": 386064000000,
+          "netIncome": 21331000000,
+          "freeCashFlow": 25924000000,
+          "sharesOutstanding": null
+        }
+      ]
+    }
+  }
+}
