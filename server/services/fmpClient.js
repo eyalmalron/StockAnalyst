@@ -1,4 +1,5 @@
 import fetch from "node-fetch";
+import { fetchSharesOutstandingByYear } from "./secEdgarClient.js";
 
 const baseUrl = process.env.FMP_BASE_URL || "https://financialmodelingprep.com/stable";
 const maxLimit = Number(process.env.FMP_LIMIT || 5);
@@ -84,6 +85,64 @@ export async function fetchFundamentals(symbol) {
     .filter((entry) => entry.year)
     .sort((a, b) => b.year - a.year)
     .slice(0, 10);
+
+  // Fill in missing shares from SEC EDGAR
+  const missingSharesYears = data.filter((row) => !Number.isFinite(row.sharesOutstanding));
+  if (missingSharesYears.length > 0) {
+    try {
+      const secShares = await fetchSharesOutstandingByYear(symbol);
+      for (const row of data) {
+        if (!Number.isFinite(row.sharesOutstanding)) {
+          const secValue = secShares.get(row.year);
+          if (Number.isFinite(secValue)) {
+            row.sharesOutstanding = secValue;
+          }
+        }
+      }
+    } catch (error) {
+      console.error(`SEC EDGAR fallback failed for ${symbol}: ${error.message}`);
+    }
+  }
+
+  // Compute revenue growth
+  for (let i = 0; i < data.length; i += 1) {
+    const current = data[i];
+    const previous = data[i + 1];
+    if (previous && Number.isFinite(current.revenue) && Number.isFinite(previous.revenue) && previous.revenue !== 0) {
+      current.revenueGrowth = ((current.revenue - previous.revenue) / previous.revenue) * 100;
+    } else {
+      current.revenueGrowth = null;
+    }
+  }
+
+  // Compute FCF per share
+  for (const row of data) {
+    if (
+      Number.isFinite(row.freeCashFlow) &&
+      Number.isFinite(row.sharesOutstanding) &&
+      row.sharesOutstanding !== 0
+    ) {
+      row.freeCashFlowPerShare = row.freeCashFlow / row.sharesOutstanding;
+    } else {
+      row.freeCashFlowPerShare = null;
+    }
+  }
+
+  // Compute FCF growth
+  for (let i = 0; i < data.length; i += 1) {
+    const current = data[i];
+    const previous = data[i + 1];
+    if (
+      previous &&
+      Number.isFinite(current.freeCashFlowPerShare) &&
+      Number.isFinite(previous.freeCashFlowPerShare) &&
+      previous.freeCashFlowPerShare !== 0
+    ) {
+      current.fcfGrowth = ((current.freeCashFlowPerShare - previous.freeCashFlowPerShare) / previous.freeCashFlowPerShare) * 100;
+    } else {
+      current.fcfGrowth = null;
+    }
+  }
 
   return {
     fetchedAt: new Date().toISOString(),

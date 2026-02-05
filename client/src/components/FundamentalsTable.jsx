@@ -6,13 +6,33 @@ const currencyFormatter = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0
 });
 
+const currencyPerShareFormatter = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+
 const numberFormatter = new Intl.NumberFormat("en-US");
+
+const percentFormatter = new Intl.NumberFormat("en-US", {
+  style: "percent",
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1
+});
 
 function formatValue(value, formatter) {
   if (value === null || value === undefined) {
     return "—";
   }
   return formatter.format(value);
+}
+
+function formatPercent(value) {
+  if (value === null || value === undefined) {
+    return "—";
+  }
+  return percentFormatter.format(value / 100);
 }
 
 export default function FundamentalsTable({ symbol, fundamentals, loading }) {
@@ -52,10 +72,16 @@ export default function FundamentalsTable({ symbol, fundamentals, loading }) {
                 Revenue
               </th>
               <th style={{ textAlign: "right", borderBottom: "1px solid #ccc", padding: "6px 4px" }}>
+                Revenue Growth
+              </th>
+              <th style={{ textAlign: "right", borderBottom: "1px solid #ccc", padding: "6px 4px" }}>
                 Net Income
               </th>
               <th style={{ textAlign: "right", borderBottom: "1px solid #ccc", padding: "6px 4px" }}>
-                Free Cash Flow
+                FCF Per Share
+              </th>
+              <th style={{ textAlign: "right", borderBottom: "1px solid #ccc", padding: "6px 4px" }}>
+                FCF Growth
               </th>
               <th style={{ textAlign: "right", borderBottom: "1px solid #ccc", padding: "6px 4px" }}>
                 Shares Outstanding
@@ -70,10 +96,16 @@ export default function FundamentalsTable({ symbol, fundamentals, loading }) {
                   {formatValue(row.revenue, currencyFormatter)}
                 </td>
                 <td style={{ padding: "6px 4px", textAlign: "right" }}>
+                  {formatPercent(row.revenueGrowth)}
+                </td>
+                <td style={{ padding: "6px 4px", textAlign: "right" }}>
                   {formatValue(row.netIncome, currencyFormatter)}
                 </td>
                 <td style={{ padding: "6px 4px", textAlign: "right" }}>
-                  {formatValue(row.freeCashFlow, currencyFormatter)}
+                  {formatValue(row.freeCashFlowPerShare, currencyPerShareFormatter)}
+                </td>
+                <td style={{ padding: "6px 4px", textAlign: "right" }}>
+                  {formatPercent(row.fcfGrowth)}
                 </td>
                 <td style={{ padding: "6px 4px", textAlign: "right" }}>
                   {formatValue(row.sharesOutstanding, numberFormatter)}
