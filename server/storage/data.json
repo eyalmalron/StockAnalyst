@@ -1,11 +1,13 @@
 {
   "tickers": [
     "AAPL",
-    "AMZN"
+    "AMZN",
+    "CRM",
+    "TSLA"
   ],
   "fundamentals": {
     "AAPL": {
-      "fetchedAt": "2026-02-02T19:55:01.255Z",
+      "fetchedAt": "2026-02-04T20:20:44.404Z",
       "data": [
         {
           "year": 2025,
@@ -45,7 +47,7 @@
       ]
     },
     "AMZN": {
-      "fetchedAt": "2026-02-02T19:55:27.701Z",
+      "fetchedAt": "2026-02-04T20:20:47.159Z",
       "data": [
         {
           "year": 2024,
@@ -81,6 +83,61 @@
           "netIncome": 21331000000,
           "freeCashFlow": 25924000000,
           "sharesOutstanding": null
+        }
+      ]
+    },
+    "TSLA": {
+      "fetchedAt": "2026-02-05T05:03:34.152Z",
+      "data": [
+        {
+          "year": 2025,
+          "revenue": 94827000000,
+          "netIncome": 3794000000,
+          "freeCashFlow": 6220000000,
+          "sharesOutstanding": 3751000000,
+          "revenueGrowth": -2.9306991503736306,
+          "freeCashFlowPerShare": 1.6582244734737404,
+          "fcfGrowth": 48.92068993832865
+        },
+        {
+          "year": 2024,
+          "revenue": 97690000000,
+          "netIncome": 7130000000,
+          "freeCashFlow": 3581000000,
+          "sharesOutstanding": 3216000000,
+          "revenueGrowth": 0.9475783534663594,
+          "freeCashFlowPerShare": 1.113495024875622,
+          "fcfGrowth": -18.602670318364574
+        },
+        {
+          "year": 2023,
+          "revenue": 96773000000,
+          "netIncome": 14999000000,
+          "freeCashFlow": 4357000000,
+          "sharesOutstanding": 3185000000,
+          "revenueGrowth": 18.795266504627925,
+          "freeCashFlowPerShare": 1.3679748822605966,
+          "fcfGrowth": -42.68706928664555
+        },
+        {
+          "year": 2022,
+          "revenue": 81462000000,
+          "netIncome": 12583000000,
+          "freeCashFlow": 7552000000,
+          "sharesOutstanding": 3164000000,
+          "revenueGrowth": 51.35165263920629,
+          "freeCashFlowPerShare": 2.38685208596713,
+          "fcfGrowth": 112.43874437261279
+        },
+        {
+          "year": 2021,
+          "revenue": 53823000000,
+          "netIncome": 5524000000,
+          "freeCashFlow": 3483000000,
+          "sharesOutstanding": 3100000000,
+          "revenueGrowth": null,
+          "freeCashFlowPerShare": 1.1235483870967742,
+          "fcfGrowth": null
         }
       ]
     }
