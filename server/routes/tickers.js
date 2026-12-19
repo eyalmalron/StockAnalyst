@@ -1,6 +1,6 @@
 import express from "express";
 import { addTicker, loadData, updateFundamentals } from "../storage/db.js";
-import { fetchFundamentals } from "../services/fmpClient.js";
+import { fetchFundamentals } from "../services/fundamentalsService.js";
 
 const router = express.Router();
 const cacheTtlHours = Number(process.env.CACHE_TTL_HOURS || 24);
